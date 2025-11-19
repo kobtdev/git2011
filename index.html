@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Gửi lời chúc mừng ngày Nhà giáo Việt Nam 20/11 đặc biệt với quà tặng kỹ thuật số đầy ý nghĩa. Tạo thiệp chúc mừng, thư tay, ảnh và nhạc nền cho thầy cô yêu quý.">
+    <meta name="keywords" content="20/11, ngày nhà giáo việt nam, chúc mừng thầy cô, quà tặng 20/11, thiệp chúc mừng, thư tay, lời chúc thầy cô">
+    <title>Chúc Mừng 20/11</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Pacifico&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    
+     
+</head>
+<body>
+    <!-- Audio Unlock Overlay -->
+    <div class="audio-unlock-overlay" id="audioUnlockOverlay">
+        <h2>🎵 Bắt đầu trải nghiệm</h2>
+        <p>Nhấn nút bên dưới để bắt đầu nghe nhạc và xem quà tặng đặc biệt</p>
+        <button class="audio-unlock-button" id="audioUnlockButton">Bắt đầu</button>
+    </div>
+
+    <!-- Corner Decorations -->
+    <div class="corner-decor bottom-left">
+        <svg viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="30" cy="150" r="13" fill="#ff9eb8" opacity="0.7"/>
+            <circle cx="60" cy="160" r="10" fill="#ffc4d6" opacity="0.6"/>
+            <circle cx="25" cy="120" r="11" fill="#ffb3cc" opacity="0.8"/>
+            <path d="M10,170 Q40,140 70,150 T130,130" stroke="#ff85ab" stroke-width="3" fill="none" opacity="0.5"/>
+            <circle cx="80" cy="130" r="9" fill="#ff9eb8" opacity="0.6"/>
+        </svg>
+    </div>
+
+    <div class="corner-decor bottom-right">
+        <svg viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="150" cy="150" r="13" fill="#ff9eb8" opacity="0.7"/>
+            <circle cx="120" cy="160" r="10" fill="#ffc4d6" opacity="0.6"/>
+            <circle cx="155" cy="120" r="11" fill="#ffb3cc" opacity="0.8"/>
+            <path d="M170,170 Q140,140 110,150 T50,130" stroke="#ff85ab" stroke-width="3" fill="none" opacity="0.5"/>
+            <circle cx="100" cy="130" r="9" fill="#ff9eb8" opacity="0.6"/>
+        </svg>
+    </div>
+
+    <div class="top-center-decor">
+        <img src="assets/images/teacherday.png" alt="Teacher Day" class="teacherday-image">
+    </div>
+
+    <!-- Floral decorations -->
+    <div class="floral-top-left">
+        <img src="assets/images/floral2.png" alt="Floral decoration" class="floral-img">
+    </div>
+    <div class="floral-top-right">
+        <img src="assets/images/floral1.png" alt="Floral decoration" class="floral-img">
+    </div>
+
+    <!-- Pen Cursor -->
+    <div class="pen-cursor" id="penCursor">
+        <svg viewBox="0 0 35 35" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="penGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#ff8fab;stop-opacity:1" />
+                    <stop offset="50%" style="stop-color:#ff6b9d;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#e85a8f;stop-opacity:1" />
+                </linearGradient>
+            </defs>
+            <ellipse cx="17" cy="12" rx="3" ry="10" fill="url(#penGradient)" transform="rotate(20 17 12)"/>
+            <path d="M5,30 L8,22 L11,25 Z" fill="#d91e5c"/>
+            <rect x="16" y="3" width="2.5" height="8" fill="#ffc4d6" rx="1" transform="rotate(20 17 7)"/>
+            <ellipse cx="19" cy="10" rx="1.5" ry="4" fill="#ffffff" opacity="0.4" transform="rotate(20 19 10)"/>
+        </svg>
+    </div>
+
+    <!-- Rotate Notice -->
+    <div class="rotate-notice">
+        <h2>Người đẹp vui lòng xoay ngang màn hình</h2>
+        <p>để sẵn sàng đón nhận bất ngờ nhé</p>
+    </div>
+    
+    <!-- Music Button -->
+    <button id="musicPlayButton" class="music-play-button" title="Phát nhạc">
+        <span class="music-icon play-icon">▶</span>
+        <span class="music-icon pause-icon" style="display: none;">⏸</span>
+    </button>
+
+    <!-- Letter Card Overlay -->
+    <div class="letter-overlay" id="letterOverlay">
+        <div class="letter-card">
+            <button class="letter-close" onclick="closeLetterCard()">×</button>
+            
+            <div class="letter-header">
+                <div class="letter-title">
+                    Gửi cô Hằng – nhân ngày 20/11 🎉 ❤️
+                </div>
+            </div>
+            
+            <div class="letter-content" id="letterContent">
+                <div class="letter-paragraph" id="paragraph1"></div>
+                <div class="letter-paragraph" id="paragraph2"></div>
+                <div class="letter-paragraph" id="paragraph3"></div>
+                <div class="letter-paragraph" id="paragraph4"></div>
+                <div class="letter-signature" id="signature"></div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Main Content -->
+    <div class="container">
+        <div class="cute-board">
+            <div class="outer-frame"></div>
+            <div class="middle-frame"></div>
+            <div class="inner-frame"></div>
+            <div class="board-surface">
+                <div class="board-decoration">
+                    <div class="board-corner top-left-corner">
+                        <img src="assets/images/love.gif" alt="Love" class="love-icon">
+                    </div>
+                    <div class="board-corner top-right-corner">
+                        <img src="assets/images/love.gif" alt="Love" class="love-icon">
+                    </div>
+                    <div class="board-corner bottom-left-corner">
+                        <img src="assets/images/mewmew.gif" alt="Mewmew" class="love-icon">
+                    </div>
+                    <div class="board-corner bottom-right-corner">
+                        <img src="assets/images/mewmew.gif" alt="Mewmew" class="love-icon">
+                    </div>
+                    
+                    <div class="side-decoration left-side">
+                        <div class="deco-item">💖</div>
+                        <div class="deco-item">✨</div>
+                        <div class="deco-item">💕</div>
+                    </div>
+                    <div class="side-decoration right-side">
+                        <div class="deco-item">⭐</div>
+                        <div class="deco-item">💗</div>
+                        <div class="deco-item">✨</div>
+                    </div>
+                </div>
+            
+                <div class="text-container">
+                    <div class="handwriting-text">
+                        <div class="text-line" data-text="Chúc mừng ngày"></div>
+                        <div class="text-line" data-text="Nhà Giáo Việt Nam"></div>
+                        <div class="text-line" data-text="20/11"></div>
+                    </div>
+                    
+                    <div class="love-button-container" id="loveButtonContainer">
+                        <button class="love-button" onclick="showSpecialMessage()">
+                            <span class="button-text">Đón nhận yêu thương</span>
+                            <span class="button-heart">💖</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Audio setup
+        window.audioUnlocked = false;
+        window.pendingAudio = null;
+        
+        // Thay đổi đường dẫn nhạc của bạn ở đây
+        const MUSIC_PATH = 'assets/music/nhac.mp3';
+        
+        // Setup music button
+        function setupMusicButton(audio) {
+            const musicPlayButton = document.getElementById('musicPlayButton');
+            if (!musicPlayButton || !audio) return;
+            
+            let isMusicPlaying = false;
+            musicPlayButton.style.display = 'flex';
+            
+            musicPlayButton.addEventListener('click', function() {
+                if (isMusicPlaying) {
+                    audio.pause();
+                    isMusicPlaying = false;
+                    musicPlayButton.querySelector('.play-icon').style.display = 'flex';
+                    musicPlayButton.querySelector('.pause-icon').style.display = 'none';
+                } else {
+                    audio.currentTime = 0;
+                    audio.play().then(function() {
+                        isMusicPlaying = true;
+                        musicPlayButton.querySelector('.play-icon').style.display = 'none';
+                        musicPlayButton.querySelector('.pause-icon').style.display = 'flex';
+                    }).catch(function(error) {
+                        console.error('Không thể phát nhạc:', error);
+                    });
+                }
+            });
+            
+            audio.addEventListener('pause', function() {
+                isMusicPlaying = false;
+                musicPlayButton.querySelector('.play-icon').style.display = 'flex';
+                musicPlayButton.querySelector('.pause-icon').style.display = 'none';
+            });
+            
+            audio.addEventListener('play', function() {
+                isMusicPlaying = true;
+                musicPlayButton.querySelector('.play-icon').style.display = 'none';
+                musicPlayButton.querySelector('.pause-icon').style.display = 'flex';
+            });
+        }
+        
+        // Check orientation
+        function isLandscape() {
+            if (window.innerWidth > 1024) return true;
+            return window.innerWidth > window.innerHeight;
+        }
+        
+        function updateOverlayVisibility() {
+            const overlay = document.getElementById('audioUnlockOverlay');
+            if (!overlay) return;
+            
+            if (window.audioUnlocked) {
+                overlay.classList.add('hidden');
+                return;
+            }
+            
+            if (isLandscape()) {
+                overlay.classList.remove('hidden');
+            } else {
+                overlay.classList.add('hidden');
+            }
+        }
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            updateOverlayVisibility();
+            
+            window.addEventListener('orientationchange', function() {
+                setTimeout(updateOverlayVisibility, 100);
+            });
+            
+            window.addEventListener('resize', updateOverlayVisibility);
+            
+            // Load music
+            const audio = new Audio(MUSIC_PATH);
+            audio.preload = 'auto';
+            audio.loop = true;
+            window.preloadAudio = audio;
+            setupMusicButton(audio);
+            
+            // Auto play when loaded
+            audio.addEventListener('canplaythrough', function() {
+                if (window.audioUnlocked) {
+                    audio.play().then(function() {
+                        const musicPlayButton = document.getElementById('musicPlayButton');
+                        if (musicPlayButton) {
+                            musicPlayButton.querySelector('.play-icon').style.display = 'none';
+                            musicPlayButton.querySelector('.pause-icon').style.display = 'flex';
+                        }
+                    }).catch(function(error) {
+                        console.error('Không thể tự động phát nhạc:', error);
+                    });
+                } else {
+                    window.pendingAudio = audio;
+                }
+            }, { once: true });
+            
+            const unlockButton = document.getElementById('audioUnlockButton');
+            if (unlockButton) {
+                unlockButton.addEventListener('click', function() {
+                    window.audioUnlocked = true;
+                    const overlay = document.getElementById('audioUnlockOverlay');
+                    
+                    stopAllAnimations();
+                    overlay.classList.add('hidden');
+                    
+                    if (window.pendingAudio) {
+                        window.pendingAudio.play().then(function() {
+                            const musicPlayButton = document.getElementById('musicPlayButton');
+                            if (musicPlayButton) {
+                                musicPlayButton.querySelector('.play-icon').style.display = 'none';
+                                musicPlayButton.querySelector('.pause-icon').style.display = 'flex';
+                            }
+                        }).catch(function(error) {
+                            console.error('Không thể phát nhạc sau khi unlock:', error);
+                        });
+                        window.pendingAudio = null;
+                    }
+                    
+                    setTimeout(function() {
+                        if (typeof stopAllAnimations === 'function') {
+                            stopAllAnimations();
+                        }
+                        setTimeout(function() {
+                            startAnimation();
+                        }, 200);
+                    }, 700);
+                    
+                    setTimeout(function() {
+                        startDecorativeEffects();
+                    }, 1000);
+                    
+                    setTimeout(function() {
+                        startParticleEffects();
+                    }, 1100);
+                    
+                    setTimeout(function() {
+                        startFloatingDecorations();
+                    }, 1200);
+                });
+            }
+        });
+        
+        // Animation
+        const lines = document.querySelectorAll('.text-line');
+        const penCursor = document.getElementById('penCursor');
+        let inkTrailInterval;
+        let animationTimeout;
+        let currentLineIndex = 0;
+        let isAnimating = false;
+
+        function createInkTrail(x, y) {
+            const trail = document.createElement('div');
+            trail.className = 'ink-trail';
+            trail.style.left = (x + 3) + 'px';
+            trail.style.top = (y + 5) + 'px';
+            document.body.appendChild(trail);
+            setTimeout(() => trail.remove(), 800);
+        }
+
+        function animateLine(lineIndex) {
+            currentLineIndex = lineIndex;
+            isAnimating = true;
+            
+            if (lineIndex >= lines.length) {
+                penCursor.classList.remove('active');
+                clearInterval(inkTrailInterval);
+                isAnimating = false;
+                triggerCelebration();
+                setTimeout(() => {
+                    document.getElementById('loveButtonContainer').style.display = 'block';
+                }, 2000);
+                return;
+            }
+
+            const line = lines[lineIndex];
+            const text = line.getAttribute('data-text');
+            line.innerHTML = '';
+
+            text.split('').forEach((char, i) => {
+                const span = document.createElement('span');
+                span.className = 'letter';
+                span.textContent = char === ' ' ? '\u00A0' : char;
+                line.appendChild(span);
+
+                setTimeout(() => animateLetter(span, () => {
+                    if (i === text.length - 1) {
+                        line.classList.add('completed');
+                        setTimeout(() => animateLine(lineIndex + 1), 200);
+                    }
+                }), i * 120);
+            });
+
+            if (lineIndex === 0) {
+                setTimeout(() => animateLetter(line.children[0]), 800);
+            }
+        }
+
+        function animateLetter(letter, callback) {
+            const rect = letter.getBoundingClientRect();
+            penCursor.classList.add('active');
+            movePenTo(rect.left - 8, rect.top + rect.height * 0.75);
+
+            setTimeout(() => {
+                letter.classList.add('writing');
+                startInkTrail();
+
+                setTimeout(() => {
+                    clearInterval(inkTrailInterval);
+                    if (callback) callback();
+                }, 100);
+            }, 100);
+        }
+
+        function movePenTo(x, y) {
+            const startX = penCursor.offsetLeft || 0;
+            const startY = penCursor.offsetTop || 0;
+            const moveTime = 150;
+            const startTime = Date.now();
+
+            function move() {
+                const elapsed = Date.now() - startTime;
+                const progress = Math.min(elapsed / moveTime, 1);
+                const currentX = startX + (x - startX) * progress;
+                const currentY = startY + (y - startY) * progress;
+
+                penCursor.style.left = currentX + 'px';
+                penCursor.style.top = currentY + 'px';
+
+                if (progress < 1) {
+                    requestAnimationFrame(move);
+                }
+            }
+            move();
+        }
+
+        function startInkTrail() {
+            inkTrailInterval = setInterval(() => {
+                const penRect = penCursor.getBoundingClientRect();
+                createInkTrail(penRect.left + 3, penRect.top + 20);
+            }, 50);
+        }
+
+        let animationStarted = false;
+        
+        function startAnimation() {
+            if (window.innerWidth <= 1024 && !window.audioUnlocked) {
+                return;
+            }
+            
+            stopAllAnimations();
+            resetAnimation();
+            
+            const container = document.querySelector('.container');
+            const isContainerHidden = container && window.getComputedStyle(container).display === 'none';
+            
+            if (window.innerWidth > 1024 || 
+                (window.innerWidth <= 1024 && window.innerHeight < window.innerWidth && !isContainerHidden && window.audioUnlocked)) {
+                
+                animationStarted = false;
+                animationStarted = true;
+                
+                if (animationTimeout) {
+                    clearTimeout(animationTimeout);
+                }
+                
+                animationTimeout = setTimeout(() => {
+                    animateLine(0);
+                }, 500);
+            } else {
+                animationStarted = false;
+            }
+        }
+
+        function stopAllAnimations() {
+            clearInterval(inkTrailInterval);
+            clearTimeout(animationTimeout);
+            penCursor.classList.remove('active');
+            animationStarted = false;
+            isAnimating = false;
+            currentLineIndex = 0;
+            
+            lines.forEach(line => {
+                line.innerHTML = '';
+                line.classList.remove('completed');
+                const text = line.getAttribute('data-text');
+                text.split('').forEach(char => {
+                    const span = document.createElement('span');
+                    span.className = 'letter';
+                    span.textContent = char === ' ' ? '\u00A0' : char;
+                    line.appendChild(span);
+                });
+            });
+        }
+
+        function resetAnimation() {
+            stopAllAnimations();
+        }
+
+        let debounceTimer;
+        function debounceStartAnimation() {
+            if (window.innerWidth <= 1024 && !window.audioUnlocked) {
+                return;
+            }
+            
+            stopAllAnimations();
+            
+            clearTimeout(debounceTimer);
+            debounceTimer = setTimeout(() => {
+                startAnimation();
+            }, 400);
+        }
+
+        window.addEventListener('orientationchange', debounceStartAnimation);
+        window.addEventListener('resize', debounceStartAnimation);
+
+        // Decorative effects
+        function startFloatingDecorations() {
+            document.querySelectorAll('.corner-decor circle').forEach((circle, i) => {
+                circle.style.animation = `float ${3 + (i % 3)}s ease-in-out infinite`;
+                circle.style.animationDelay = `${i * 0.2}s`;
+            });
+        }
+
+        function createRandomHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = ['💖', '💕', '💗', '💓'][Math.floor(Math.random() * 4)];
+            heart.style.position = 'fixed';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.top = Math.random() * 100 + '%';
+            heart.style.fontSize = '20px';
+            heart.style.pointerEvents = 'none';
+            heart.style.zIndex = '1000';
+            heart.style.animationDuration = (6 + Math.random() * 4) + 's';
+            heart.style.animationDelay = Math.random() * 2 + 's';
+            heart.style.opacity = '0.8';
+            heart.style.animation = 'heartFloat 6s ease-in-out infinite';
+            document.body.appendChild(heart);
+            
+            setTimeout(() => heart.remove(), 10000);
+        }
+
+        function createRandomFlower() {
+            const flower = document.createElement('div');
+            flower.className = 'flower';
+            flower.innerHTML = ['🌸', '🌺', '🌻', '🌷', '🌹', '🌼'][Math.floor(Math.random() * 6)];
+            flower.style.position = 'fixed';
+            flower.style.left = Math.random() * 100 + '%';
+            flower.style.top = Math.random() * 100 + '%';
+            flower.style.fontSize = '18px';
+            flower.style.pointerEvents = 'none';
+            flower.style.zIndex = '1000';
+            flower.style.animationDuration = (8 + Math.random() * 4) + 's';
+            flower.style.animationDelay = Math.random() * 2 + 's';
+            flower.style.opacity = '0.7';
+            flower.style.animation = 'flowerFloat 8s ease-in-out infinite';
+            document.body.appendChild(flower);
+            
+            setTimeout(() => flower.remove(), 12000);
+        }
+
+        function createRandomConfetti() {
+            const confetti = document.createElement('div');
+            confetti.className = 'confetti';
+            confetti.style.position = 'fixed';
+            confetti.style.left = Math.random() * 100 + '%';
+            confetti.style.top = '-20px';
+            confetti.style.width = '6px';
+            confetti.style.height = '6px';
+            confetti.style.backgroundColor = ['#ff6b9d', '#ff8fab', '#ffb3d6', '#ffc4d6'][Math.floor(Math.random() * 4)];
+            confetti.style.pointerEvents = 'none';
+            confetti.style.zIndex = '1000';
+            confetti.style.animationDuration = (4 + Math.random() * 2) + 's';
+            confetti.style.animationDelay = Math.random() * 1 + 's';
+            confetti.style.animation = 'confettiFall 4s linear forwards';
+            document.body.appendChild(confetti);
+            
+            setTimeout(() => confetti.remove(), 6000);
+        }
+
+        function createRandomSparkle() {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.innerHTML = ['✨', '⭐'][Math.floor(Math.random() * 2)];
+            sparkle.style.position = 'fixed';
+            sparkle.style.left = Math.random() * 100 + '%';
+            sparkle.style.top = Math.random() * 100 + '%';
+            sparkle.style.fontSize = '16px';
+            sparkle.style.pointerEvents = 'none';
+            sparkle.style.zIndex = '1000';
+            sparkle.style.animationDuration = (3 + Math.random() * 2) + 's';
+            sparkle.style.animationDelay = Math.random() * 1 + 's';
+            sparkle.style.opacity = '0.9';
+            sparkle.style.animation = 'sparkleTwinkle 3s ease-in-out infinite';
+            document.body.appendChild(sparkle);
+            
+            setTimeout(() => sparkle.remove(), 5000);
+        }
+
+        function startDecorativeEffects() {
+            setInterval(createRandomHeart, 6000 + Math.random() * 2000);
+            setInterval(createRandomFlower, 8000 + Math.random() * 2000);
+            setInterval(createRandomConfetti, 4000 + Math.random() * 2000);
+            setInterval(createRandomSparkle, 5000 + Math.random() * 2000);
+        }
+
+        function triggerCelebration() {
+            for (let i = 0; i < 8; i++) {
+                setTimeout(() => createRandomHeart(), i * 200);
+            }
+            
+            for (let i = 0; i < 10; i++) {
+                setTimeout(() => createRandomConfetti(), i * 150);
+            }
+        }
+
+        function createParticle() {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.position = 'fixed';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.top = Math.random() * 100 + '%';
+            particle.style.width = '4px';
+            particle.style.height = '4px';
+            particle.style.backgroundColor = '#ffb3d6';
+            particle.style.borderRadius = '50%';
+            particle.style.pointerEvents = 'none';
+            particle.style.zIndex = '1000';
+            particle.style.opacity = '0.6';
+            particle.style.animationDuration = (10 + Math.random() * 10) + 's';
+            particle.style.animationDelay = Math.random() * 2 + 's';
+            particle.style.animation = 'particleFloat 10s ease-in-out infinite';
+            document.body.appendChild(particle);
+            
+            setTimeout(() => particle.remove(), 20000);
+        }
+
+        function startParticleEffects() {
+            setInterval(createParticle, 8000 + Math.random() * 4000);
+        }
+
+        
+        function showSpecialMessage() {
+            const overlay = document.getElementById('letterOverlay');
+            overlay.classList.add('show');
+            
+            // Nội dung lời chúc
+            const letterText = {
+                greeting: "Kính gửi cô Hằng,",
+                paragraph1: "Nhân ngày Nhà giáo Việt Nam 20/11, chúng em xin gửi lời cảm ơn chân thành nhất đến cô.",
+                paragraph2: "Cô đã dạy cho chúng em không chỉ kiến thức mà còn cả cách sống, cách làm người. Những bài học quý giá ấy sẽ theo chúng em suốt cuộc đời.",
+                paragraph3: "Tụi em luôn nhớ đến những giờ học vui vẻ, những lời động viên khi chúng em gặp khó khăn, và cả những lời nhắc nhở nghiêm khắc nhưng đầy yêu thương của cô.",
+                paragraph4: "Chúc cô luôn mạnh khỏe, hạnh phúc và luôn luôn vui vẻ trong cuộc sống.",               
+                signature: "Chúng em cảm ơn cô rất nhiều! ❤️"
+            };
+            
+            // Bắt đầu hiệu ứng typing
+            typeWriter(letterText);
+        }
+        
+        function closeLetterCard() {
+            const overlay = document.getElementById('letterOverlay');
+            overlay.classList.remove('show');
+            
+            // Reset nội dung
+            document.getElementById('paragraph1').innerHTML = '';
+            document.getElementById('paragraph2').innerHTML = '';
+            document.getElementById('paragraph3').innerHTML = '';
+            document.getElementById('paragraph4').innerHTML = '';            
+            document.getElementById('signature').innerHTML = '';
+        }
+        
+        function typeWriter(letterText) {
+            const p1 = document.getElementById('paragraph1');
+            const p2 = document.getElementById('paragraph2');
+            const p3 = document.getElementById('paragraph3');
+            const p4 = document.getElementById('paragraph4');
+            const sig = document.getElementById('signature');
+            
+            let currentParagraph = 0;
+            let currentChar = 0;
+            const paragraphs = [
+                { element: p1, text: letterText.greeting, isGreeting: true },
+                { element: p1, text: letterText.paragraph1, append: true },
+                { element: p2, text: letterText.paragraph2 },
+                { element: p3, text: letterText.paragraph3 },
+                { element: p4, text: letterText.paragraph4 },              
+                { element: sig, text: letterText.signature }
+            ];
+            
+            function type() {
+                if (currentParagraph >= paragraphs.length) {
+                    return;
+                }
+                
+                const current = paragraphs[currentParagraph];
+                const element = current.element;
+                const text = current.text;
+                
+                if (currentChar === 0 && !current.append) {
+                    element.innerHTML = '';
+                }
+                
+                if (currentChar < text.length) {
+                    const cursor = element.querySelector('.typing-cursor');
+                    if (cursor) cursor.remove();
+                    
+                    element.innerHTML += text.charAt(currentChar);
+                    element.innerHTML += '<span class="typing-cursor"></span>';
+                    
+                    currentChar++;
+                    
+                    const speed = text.charAt(currentChar - 1) === ',' || 
+                                 text.charAt(currentChar - 1) === '.' || 
+                                 text.charAt(currentChar - 1) === '!' ? 200 : 30;
+                    
+                    setTimeout(type, speed);
+                } else {
+                    const cursor = element.querySelector('.typing-cursor');
+                    if (cursor) cursor.remove();
+                    
+                    currentChar = 0;
+                    currentParagraph++;
+                    
+                    setTimeout(type, current.isGreeting ? 300 : 500);
+                }
+            }
+            
+            type();
+        }
+    </script>
+</body>
+</html>
